@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description"
+    content="Тест скорости до сервера 1С" />
+  <link rel="shortcut icon" href="frontend/images/favicon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
+  <meta name="theme-color" content="#000000" />
+  <script type="text/javascript" src="speedtest.js"></script>
+  <script type="text/javascript">
+    // Set this to a different URL to load the server list from another location.
+    var SPEEDTEST_SERVERS = "server-list.json";
+  </script>
+  <script type="text/javascript" src="frontend/javascript/index.js"></script>
+  <link rel="stylesheet" type="text/css" href="frontend/styling/index.css" />
+  <title>Тест скорости сети</title>
+</head>
+
+<body>
+  <header>
+    <img src="frontend/images/logo.svg" alt="LibreSpeed" />
+  </header>
+  <main>
+    <h1>Тест скорости сети до сервера 1С.</h1>
+    <p class="tagline">Без Flash, Java и Websockets.</p>
+
+    <div class="server-selector">
+      <div class="chosen">
+        <div class="chevron">
+          <img src="frontend/images/chevron.svg" alt="выбрать..." />
+        </div>
+        <p>текущий сервер</p>
+        <h2 id="selected-server">поиск ближайшего сервера...</h2>
+      </div>
+      <ul class="servers"></ul>
+      <p class="sponsor" id="sponsor">&nbsp;</p>
+    </div>
+
+    <p id="privacy-warning" class="hidden">
+      Нажимая кнопку запуска, вы соглашаетесь с политикой конфиденциальности<br />
+      <a href="#" id="choose-privacy">или выберите параметры конфиденциальности</a>
+    </p>
+    <button class="disabled" id="start-button"></button>
+
+    <div class="gauge-layout">
+      <div class="ping hidden">
+        <span class="label">Пинг</span>:&nbsp;
+        <span class="value" id="ping">00</span>мс
+      </div>
+
+      <div class="gauge download" id="download-gauge">
+        <div class="progress"></div>
+        <div class="speed"></div>
+        <h1><span id="download-speed">00</span> Мбит/с</h1>
+        <h2>Скачивание</h2>
+      </div>
+
+      <div class="gauge upload" id="upload-gauge">
+        <div class="progress"></div>
+        <div class="speed"></div>
+        <h1><span id="upload-speed">00</span> Мбит/с</h1>
+        <h2>Отправка</h2>
+      </div>
+
+      <div class="jitter hidden">
+        <span class="label">Джиттер</span>:&nbsp;
+        <span class="value" id="jitter">00</span>мс
+      </div>
+    </div>
+
+    <button class="small inverted hidden" id="share-results">
+      Поделиться результатом
+    </button>
+  </main>
+  <footer>
+    <p class="source">
+      <a href="stability.html">тест стабильности</a> | <a href="https://github.com/librespeed/speedtest">исходный код</a>
+    </p>
+  </footer>
+
+  <dialog id="share">
+    <div class="close-dialog">
+      <img src="frontend/images/close-button.svg" alt="Закрыть" />
+    </div>
+    <img id="results" src="" alt="Результаты теста в графическом виде" />
+    <button id="copy-link">Копировать ссылку</button>
+  </dialog>
+
+  <dialog id="privacy">
+    <div class="close-dialog">
+      <img src="frontend/images/close-button.svg" alt="Закрыть" />
+    </div>
+    <section>
+      <h1>Политика конфиденциальности</h1>
+      <p>
+        Этот сервер теста скорости работает с включённой телеметрией.
+      </p>
+
+      <h2>Какие данные собираются</h2>
+      <p>
+        По окончании теста собираются и сохраняются следующие данные:
+      </p>
+
+      <ul>
+        <li>ID теста</li>
+        <li>Время теста</li>
+        <li>Результаты теста (скорость скачивания и отправки, пинг и джиттер)</li>
+        <li>IP-адрес</li>
+        <li>Информация об интернет-провайдере</li>
+        <li>Приблизительное местоположение (определяется по IP-адресу, без GPS)</li>
+        <li>Браузер и языковые настройки</li>
+        <li>Журнал теста (без личных данных)</li>
+      </ul>
+
+      <h2>Как используются данные</h2>
+      <p>Собранные данные используются, чтобы:</p>
+
+      <ul>
+        <li>
+          делиться результатами теста (изображение для форумов и т. п.)
+        </li>
+        <li>
+          улучшать сервис (например, находить проблемы на нашей стороне)
+        </li>
+      </ul>
+
+      <p>Личные данные третьим лицам не передаются.</p>
+
+      <h2>Ваше согласие</h2>
+      <p>
+        Запуская тест, вы соглашаетесь с условиями этой политики конфиденциальности.
+      </p>
+
+      <h2>Удаление данных</h2>
+      <p>
+        Чтобы удалить свои данные, укажите ID теста или свой IP-адрес — это
+        единственный способ идентифицировать ваши данные, без этой информации
+        мы не сможем выполнить ваш запрос.
+      </p>
+      <p>
+        Запросы на удаление отправляйте на этот адрес:
+        <a href="mailto:asup@kon-esk.ru">asup@kon-esk.ru</a>.
+      </p>
+    </section>
+    <button id="close-privacy">Закрыть</button>
+  </dialog>
+</body>
+
+</html>

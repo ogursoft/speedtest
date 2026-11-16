@@ -1,0 +1,13 @@
+﻿[
+  {
+    "name": "Конаково, Россия",
+    "server": "/speedtest/backend",
+    "id": 1,
+    "dlURL": "garbage.php",
+    "ulURL": "empty.php",
+    "pingURL": "empty.php",
+    "getIpURL": "getIP.php",
+    "sponsorName": "KZSK",
+    "sponsorURL": "https://kon-esk.ru/"
+  }
+]
